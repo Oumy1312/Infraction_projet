@@ -20,5 +20,5 @@ La moyenne est suivie des 10e, 50e et 90e centiles. Le contraste ajusté reste u
 
 ## Effet de chaque dégradation sur les 150 plaques réelles
 
-Aucune transcription réelle n'est saisie. L'effet de chaque dégradation sur les 150 plaques n'est donc pas calculé. Relancer `python scripts/04_synth_plates.py --realisme` après la saisie : le script appliquera chaque dégradation à part et donnera la plaque entière exacte et le CER, pour la segmentation+CNN et pour le CRNN.
+Aucune transcription réelle n'est saisie. L'effet de chaque dégradation sur les 150 plaques n'est donc pas calculé. Relancer `python scripts/19_synth_plates.py --realisme` après la saisie : le script appliquera chaque dégradation à part et donnera la plaque entière exacte et le CER, pour la segmentation+CNN et pour le CRNN.
 

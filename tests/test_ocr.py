@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def _synth():
-    spec = importlib.util.spec_from_file_location("synth_plaques", ROOT / "scripts" / "04_synth_plates.py")
+    spec = importlib.util.spec_from_file_location("synth_plaques", ROOT / "scripts" / "19_synth_plates.py")
     module = importlib.util.module_from_spec(spec)
     sys.modules["synth_plaques"] = module
     spec.loader.exec_module(module)

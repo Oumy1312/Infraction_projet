@@ -30,7 +30,7 @@ SEED = 42
 
 def charger_npz(path: Path) -> tuple[np.ndarray, np.ndarray]:
     if not path.is_file():
-        raise FileNotFoundError(f"caractères introuvables : {path}. Lancer scripts/04_synth_plates.py d'abord.")
+        raise FileNotFoundError(f"caractères introuvables : {path}. Lancer scripts/19_synth_plates.py d'abord.")
     blob = np.load(path)
     return blob["images"], blob["labels"]
 

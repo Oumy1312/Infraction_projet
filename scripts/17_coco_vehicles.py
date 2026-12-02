@@ -4,7 +4,7 @@
 Maximum 6 000 images : 4 800 train et 1 200 validation, graine 42.
 Rien n'est mélangé à data/processed/vehicles. Aucun entraînement.
 
-    python scripts/04_coco_vehicles.py
+    python scripts/17_coco_vehicles.py
 """
 
 from __future__ import annotations

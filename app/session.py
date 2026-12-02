@@ -30,6 +30,31 @@ def session_config(base: dict, stop_line: list[float], feu_zone: list[float], ba
     return payload
 
 
+def mesures_calibration(width: int, height: int, stop_line: list[float], feu_zone: list[float]) -> dict:
+    """Taille en pixels du feu et de la ligne d'arrêt. Avertit sous 20 px de haut."""
+    x1, y1, x2, y2 = feu_zone
+    largeur = abs(float(x2) - float(x1)) * width
+    hauteur = abs(float(y2) - float(y1)) * height
+    ax, ay, bx, by = (float(value) for value in stop_line)
+    longueur = ((bx - ax) * width) ** 2 + ((by - ay) * height) ** 2
+    return {
+        "largeur_feu_px": int(round(largeur)),
+        "hauteur_feu_px": int(round(hauteur)),
+        "longueur_ligne_px": int(round(longueur ** 0.5)),
+        "avertissement_feu": hauteur < 20,
+    }
+
+
+def texte_calibration(mesures: dict) -> list[str]:
+    lignes = [
+        f"Feu : {mesures['largeur_feu_px']} × {mesures['hauteur_feu_px']} px.",
+        f"Ligne d'arrêt : {mesures['longueur_ligne_px']} px.",
+    ]
+    if mesures["avertissement_feu"]:
+        lignes.append("Le feu fait moins de 20 px de haut.")
+    return lignes
+
+
 def write_session(path: Path, payload: dict) -> Path:
     destination = assert_session_path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)

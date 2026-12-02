@@ -1,6 +1,7 @@
 """Preuve : une ligne SQLite et un PDF ReportLab.
 
-Si des rectangles sont fournis, ils sont floutés sur l'image avant le PDF.
+Si des rectangles de plaques sont fournis, ils sont floutés avant le PDF.
+Les visages ne sont pas détectés : cela demanderait un modèle pré-entraîné.
 """
 
 from __future__ import annotations
@@ -56,6 +57,32 @@ def record(
     )
     connection.commit()
     return int(cursor.lastrowid)
+
+
+VISAGES_REFUSES = (
+    "Aucun floutage de visage : détecter un visage demande un modèle pré-entraîné "
+    "(cascade Haar ou réseau). Ce dépôt n'en charge pas. "
+    "Seules les plaques dont la boîte est déjà connue sont floutées."
+)
+
+
+def preparer_image(
+    image_path: Path | str,
+    dest: Path | str,
+    boites_plaques: list[tuple[int, int, int, int]] | None = None,
+    flouter_plaques: bool = True,
+    flouter_visages: bool = False,
+) -> Path:
+    """Floute les plaques demandées. Refuse le floutage des visages."""
+    if flouter_visages:
+        raise RuntimeError(VISAGES_REFUSES)
+    if flouter_plaques and boites_plaques:
+        return blur_regions(image_path, boites_plaques, dest)
+    source = Path(image_path)
+    target = Path(dest)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(source.read_bytes())
+    return target
 
 
 def blur_regions(

@@ -27,7 +27,32 @@ from src.vehicules import update_tracks
 PROJECT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = PROJECT / "config.yaml"
 HSV_V3 = PROJECT / "configs" / "hsv_v3.yaml"
+MODELES = PROJECT / "configs" / "modeles.yaml"
 _CNN = None
+
+
+def lire_modeles(path: Path | str | None = None) -> dict:
+    """Lit configs/modeles.yaml. Ne charge aucun poids."""
+    config_path = Path(path) if path else MODELES
+    if not config_path.is_file():
+        raise FileNotFoundError(f"Liste de modèles absente : {config_path}")
+    payload = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    if not isinstance(payload, dict) or not isinstance(payload.get("poids"), dict):
+        raise ValueError(f"Liste de modèles illisible : {config_path}")
+    return payload
+
+
+def exiger_modeles(path: Path | str | None = None) -> dict[str, Path]:
+    """Vérifie que chaque poids listé existe. Message clair, sans téléchargement."""
+    payload = lire_modeles(path)
+    chemins = {cle: (PROJECT / valeur).resolve() for cle, valeur in payload["poids"].items()}
+    manquants = [f"{cle} ({chemin})" for cle, chemin in chemins.items() if not chemin.is_file()]
+    if manquants:
+        raise FileNotFoundError(
+            "Modèles entraînés introuvables. Le mode démo ne les charge pas. Fichiers absents : "
+            + " ; ".join(manquants)
+        )
+    return chemins
 
 
 def load_project_config(path: Path | str | None = None) -> dict:

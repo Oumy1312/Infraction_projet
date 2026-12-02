@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Plaques synthétiques selon configs/plaque_format.yaml. Pas d'entraînement.
 
-    python scripts/04_synth_plates.py --nombre 20000
+    python scripts/19_synth_plates.py --nombre 20000
 """
 
 from __future__ import annotations
@@ -449,7 +449,7 @@ def ecrire_realisme(echantillon: int = 1000) -> None:
     if transcrites == 0:
         lines.append(
             "Aucune transcription réelle n'est saisie. L'effet de chaque dégradation sur les 150 plaques n'est donc pas calculé. "
-            "Relancer `python scripts/04_synth_plates.py --realisme` après la saisie : le script appliquera chaque dégradation à part et donnera la plaque entière exacte et le CER, pour la segmentation+CNN et pour le CRNN."
+            "Relancer `python scripts/19_synth_plates.py --realisme` après la saisie : le script appliquera chaque dégradation à part et donnera la plaque entière exacte et le CER, pour la segmentation+CNN et pour le CRNN."
         )
     else:
         lines.extend(_effet_degradations(verite))

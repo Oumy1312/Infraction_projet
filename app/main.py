@@ -20,7 +20,15 @@ import cv2
 import numpy as np
 import streamlit as st
 
-from app.session import PROJECT, demo_detect, demo_frames, session_config, write_session
+from app.session import (
+    PROJECT,
+    demo_detect,
+    demo_frames,
+    mesures_calibration,
+    session_config,
+    texte_calibration,
+    write_session,
+)
 from src.acquisition import Frame, frames as video_frames
 from src.pipeline import load_project_config, run
 from src.preuve import write_pdf
@@ -115,6 +123,13 @@ def main() -> None:
     zone_y2 = st.slider("Zone du feu, bas", 0.0, 1.0, float(scene["feu_zone"][3]), 0.01)
     stop_line = [0.0, stop_y, 1.0, stop_y]
     feu_zone = [zone_x1, zone_y1, zone_x2, zone_y2]
+    hauteur, largeur = first.shape[:2]
+    mesures = mesures_calibration(largeur, hauteur, stop_line, feu_zone)
+    for ligne in texte_calibration(mesures):
+        if ligne.startswith("Le feu fait"):
+            st.warning(ligne)
+        else:
+            st.write(ligne)
     st.image(_bgr_to_rgb(_draw(first, stop_line, feu_zone)), caption="Ligne rouge, zone du feu en jaune")
     payload = session_config(base, stop_line, feu_zone, backend="hsv")
     if st.button("Enregistrer la calibration"):

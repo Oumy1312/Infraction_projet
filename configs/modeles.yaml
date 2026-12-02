@@ -1,0 +1,14 @@
+# Poids produits par l'entraînement. Le config.yaml du projet n'est pas modifié.
+# Les trois best.pt n'existent qu'après Kaggle. feu_cnn.pt est le réseau de couleur, déjà local.
+
+poids:
+  vehicles: data/models/vehicles_best.pt
+  feux: data/models/feux_best.pt
+  plaques: data/models/plaques_best.pt
+  feu_cnn: data/models/feu_cnn.pt
+
+# Le floutage des visages est refusé : il n'existe pas de détecteur de visage
+# sans poids pré-entraîné. Les cascades Haar d'OpenCV sont des poids pré-entraînés.
+preuves:
+  flouter_plaques: true
+  flouter_visages: false
